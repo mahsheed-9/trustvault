@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: trustvault
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: TRUSTVAULT_PRODUCTION
+        value: "1"
+      - key: TRUSTVAULT_DATA
+        value: /data
+      - key: TRUSTVAULT_AUDIT_KEY
+        generateValue: true
+    # Persistent disks require a paid instance plan (e.g., starter).
+    # Without a disk, SQLite data resets when the free service spins down or redeploys.
+    # To persist data on a paid plan, change `plan: free` to `plan: starter` and uncomment:
+    # disk:
+    #   name: trustvault-data
+    #   mountPath: /data
+    #   sizeGB: 1
